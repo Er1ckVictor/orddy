@@ -347,6 +347,7 @@ function pagina(n) {
 </div>
 
 <script src="${base}assets/config.js"></script>
+<script src="${base}assets/metricas.js"></script>
 <script src="${base}assets/site.js"></script>
 </body>
 </html>
@@ -398,6 +399,8 @@ function paginaLegal(l) {
   ${l.corpo}
 </main>
 ${rodapeCurto(base)}
+<script src="${base}assets/config.js"></script>
+<script src="${base}assets/metricas.js"></script>
 </body>
 </html>
 `;

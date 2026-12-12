@@ -34,11 +34,20 @@ Coloque uma foto por página em `assets/fotos/` com o nome da página: `geral.jp
 - `Lead` ao entrar na lista de espera
 - `VerOferta` (personalizado) ao clicar num botão que leva à oferta
 
+## Web Analytics da Vercel
+
+Conta visitas, páginas, países, aparelhos e de onde o visitante veio, sem cookies. Fica em `assets/metricas.js` e carrega em todas as páginas.
+
+- Ligar: deixe `VERCEL_ANALYTICS=1` (padrão) e ative no painel da Vercel: projeto > Analytics > Enable.
+- Desligar: `VERCEL_ANALYTICS=0` nas variáveis da Vercel e faça um novo deploy.
+- Não conta no localhost nem no modo `?nao-contar=1`.
+
 ## Não contar as suas visitas (?nao-contar=1)
 
 Abra qualquer página com `?nao-contar=1` no final (ex.: `https://orddy.com.br/?nao-contar=1`). O navegador guarda isso, então vale nas próximas visitas também, até você desligar.
 
 Nesse modo:
+- o Web Analytics da Vercel não conta a visita;
 - o pixel do Meta não carrega (nenhum PageView, VerOferta, InitiateCheckout ou Lead);
 - as UTMs não são guardadas; os botões de compra vão para a Cakto com `utm_source=nao-contar`, para você achar e ignorar esse pedido nos relatórios;
 - quem você cadastrar na lista de espera fica marcado como teste (`teste = true`) e não entra no contador do site nem no `site.lista_espera_resumo`.

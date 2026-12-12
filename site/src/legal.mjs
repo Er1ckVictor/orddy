@@ -22,7 +22,7 @@ ${quem}
   <li><b>Compra:</b> nome, e-mail, CPF e dados de pagamento, informados direto na Cakto, que processa o pagamento. Não recebemos nem guardamos dados de cartão.</li>
   <li><b>Conta no app:</b> e-mail, senha (guardada de forma cifrada), plano, validade da assinatura e um identificador de cada aparelho conectado.</li>
   <li><b>O que você cadastra no app:</b> seus clientes (nome, telefone, endereço), serviços, valores e anotações.</li>
-  <li><b>Navegação no site:</b> o pixel do Meta registra visitas e cliques para medir os anúncios.</li>
+  <li><b>Navegação no site:</b> o pixel do Meta registra visitas e cliques para medir os anúncios. A Vercel, que hospeda o site, conta as visitas de forma anônima e sem cookies: página vista, país, tipo de aparelho e navegador.</li>
 </ul>
 <p>O Orddy não é feito para guardar dados de saúde. Não cadastre esse tipo de informação.</p>
 
@@ -42,6 +42,7 @@ ${quem}
   <li><b>Supabase:</b> guarda a conta e os dados sincronizados, em servidores no Brasil (São Paulo).</li>
   <li><b>Cakto:</b> processa os pagamentos.</li>
   <li><b>Meta:</b> mede o resultado dos anúncios.</li>
+  <li><b>Vercel:</b> hospeda o site e conta as visitas de forma anônima.</li>
 </ul>
 <p>Não vendemos dados. Só os entregamos a autoridades quando a lei ou uma ordem judicial exigir.</p>
 
