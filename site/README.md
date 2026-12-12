@@ -34,6 +34,19 @@ Coloque uma foto por página em `assets/fotos/` com o nome da página: `geral.jp
 - `Lead` ao entrar na lista de espera
 - `VerOferta` (personalizado) ao clicar num botão que leva à oferta
 
+## Não contar as suas visitas (?nao-contar=1)
+
+Abra qualquer página com `?nao-contar=1` no final (ex.: `https://orddy.com.br/?nao-contar=1`). O navegador guarda isso, então vale nas próximas visitas também, até você desligar.
+
+Nesse modo:
+- o pixel do Meta não carrega (nenhum PageView, VerOferta, InitiateCheckout ou Lead);
+- as UTMs não são guardadas; os botões de compra vão para a Cakto com `utm_source=nao-contar`, para você achar e ignorar esse pedido nos relatórios;
+- quem você cadastrar na lista de espera fica marcado como teste (`teste = true`) e não entra no contador do site nem no `site.lista_espera_resumo`.
+
+Uma faixa escura no topo avisa que o modo está ligado. Para desligar, toque nela ou abra `?nao-contar=0`.
+
+Para apagar seus cadastros de teste: `delete from site.lista_espera where teste;`
+
 ## Contador real da lista
 
 A função `contar_lista_espera()` devolve só o total de inscritos. A frase "N profissionais já estão na lista de espera" aparece quando o total passa de `LISTA_MINIMO` no `.env` (50 por padrão).

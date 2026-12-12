@@ -313,17 +313,44 @@
     ['topo', 'oferta', 'lista'].forEach((id) => { const el = $('#' + id); if (el) obsBarra.observe(el); });
   }
 
+  const qs = new URLSearchParams(location.search);
+
+  // ---------- Modo "não contar": ?nao-contar=1 liga, ?nao-contar=0 desliga ----------
+  // Fica guardado neste navegador. Sem pixel, sem UTMs, e cadastros da lista marcados como teste.
+  let naoContar = false;
+  try {
+    if (qs.get('nao-contar') === '1') localStorage.setItem('orddy_nao_contar', '1');
+    if (qs.get('nao-contar') === '0') localStorage.removeItem('orddy_nao_contar');
+    naoContar = localStorage.getItem('orddy_nao_contar') === '1';
+  } catch (e) { naoContar = qs.get('nao-contar') === '1'; }
+  if (qs.has('nao-contar')) {
+    qs.delete('nao-contar');
+    const resto = qs.toString();
+    history.replaceState(null, '', location.pathname + (resto ? '?' + resto : '') + location.hash);
+  }
+  if (naoContar) {
+    const selo = document.createElement('a');
+    selo.className = 'selo-teste';
+    selo.href = '?nao-contar=0';
+    selo.title = 'Toque para voltar a contar as visitas deste navegador';
+    selo.textContent = 'Modo teste: esta visita não conta nas métricas. Toque para desligar.';
+    document.body.prepend(selo);
+  }
+
   // ---------- UTMs: guarda as do anúncio para repassar ao checkout e à lista ----------
   const CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
   const utm = {};
-  try { Object.assign(utm, JSON.parse(sessionStorage.getItem('orddy_utm') || '{}')); } catch (e) {}
-  const qs = new URLSearchParams(location.search);
-  CHAVES.forEach((k) => { if (qs.get(k)) utm[k] = qs.get(k); });
-  try { sessionStorage.setItem('orddy_utm', JSON.stringify(utm)); } catch (e) {}
+  if (naoContar) {
+    utm.utm_source = 'nao-contar';
+  } else {
+    try { Object.assign(utm, JSON.parse(sessionStorage.getItem('orddy_utm') || '{}')); } catch (e) {}
+    CHAVES.forEach((k) => { if (qs.get(k)) utm[k] = qs.get(k); });
+    try { sessionStorage.setItem('orddy_utm', JSON.stringify(utm)); } catch (e) {}
+  }
 
   // ---------- Pixel do Meta ----------
   let fbq = () => {};
-  if (C.metaPixelId) {
+  if (C.metaPixelId && !naoContar) {
     /* eslint-disable */
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
@@ -447,7 +474,7 @@
       const r = await fetch(`${C.supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/entrar_lista_espera`, {
         method: 'POST',
         headers: { apikey: C.supabaseAnonKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_nome: n.slice(0, 80), p_whatsapp: '55' + w, p_trabalho: trabalho.slice(0, 60), p_pagina: nicho, p_origem: Object.keys(utm).length ? utm : null })
+        body: JSON.stringify({ p_nome: n.slice(0, 80), p_whatsapp: '55' + w, p_trabalho: trabalho.slice(0, 60), p_pagina: nicho, p_origem: naoContar ? { nao_contar: '1' } : (Object.keys(utm).length ? utm : null) })
       });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const resultado = await r.json();

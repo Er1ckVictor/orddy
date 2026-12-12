@@ -573,3 +573,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .barra .btn{min-height:46px;padding:10px 22px}
 @media(min-width:900px){.barra{bottom:auto;top:0;transform:translateY(-110%);padding:10px max(5vw,calc((100% - 1180px)/2))}}
 @media(max-width:899px){body{padding-bottom:0}.rodape{padding-bottom:110px}}
+
+/* Modo teste (?nao-contar=1): só aparece para quem ligou */
+.selo-teste{display:block;padding:7px 16px;background:var(--tinta);color:#fff;font-size:12px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none}
+.selo-teste:hover{text-decoration:underline}
+.selo-teste:focus-visible{outline:2px solid var(--lar);outline-offset:2px}
